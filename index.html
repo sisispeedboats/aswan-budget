@@ -121,7 +121,7 @@ auth.onAuthStateChanged(async u=>{
  const R=document.getElementById("role"),O=document.getElementById("out");
  if(!u){R.textContent="";O.style.display="none";return authView()}
  O.style.display="inline-block";
- if((u.email||"").toLowerCase()===OWNER_EMAIL.toLowerCase()){own=true;R.textContent="وضع المالك: تعديل كامل";
+ if(OWNER_EMAILS.map(e=>e.toLowerCase()).includes((u.email||"").toLowerCase())){own=true;R.textContent="وضع المالك: تعديل كامل";
   userUn.push(db.collection("users").onSnapshot(s=>{users=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}));startData();return render()}
  R.textContent="وضع المشرف: عرض فقط";
  const ref=db.doc("users/"+u.uid);
